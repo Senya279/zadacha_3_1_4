@@ -1,4 +1,4 @@
-package ru.senya.bootstrap_zadacha_pp_3_1_3.configs;
+package ru.senya.rest_controllers_zadacha_pp_3_1_4.configs;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;

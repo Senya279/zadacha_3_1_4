@@ -1,6 +1,6 @@
-package ru.senya.bootstrap_zadacha_pp_3_1_3.dao;
+package ru.senya.rest_controllers_zadacha_pp_3_1_4.dao;
 
-import ru.senya.bootstrap_zadacha_pp_3_1_3.model.Role;
+import ru.senya.rest_controllers_zadacha_pp_3_1_4.model.Role;
 
 import java.util.List;
 

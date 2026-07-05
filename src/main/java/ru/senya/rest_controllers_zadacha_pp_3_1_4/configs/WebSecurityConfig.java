@@ -1,4 +1,4 @@
-package ru.senya.bootstrap_zadacha_pp_3_1_3.configs;
+package ru.senya.rest_controllers_zadacha_pp_3_1_4.configs;
 
 
 import org.springframework.context.annotation.Bean;
@@ -8,7 +8,6 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import ru.senya.bootstrap_zadacha_pp_3_1_3.service.UserServiceImp;
 
 @Configuration
 @EnableWebSecurity

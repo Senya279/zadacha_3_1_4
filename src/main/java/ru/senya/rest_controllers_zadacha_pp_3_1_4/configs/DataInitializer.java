@@ -1,10 +1,10 @@
-package ru.senya.bootstrap_zadacha_pp_3_1_3.configs;
+package ru.senya.rest_controllers_zadacha_pp_3_1_4.configs;
 
 import org.springframework.stereotype.Component;
-import ru.senya.bootstrap_zadacha_pp_3_1_3.model.Role;
-import ru.senya.bootstrap_zadacha_pp_3_1_3.model.User;
-import ru.senya.bootstrap_zadacha_pp_3_1_3.service.RoleService;
-import ru.senya.bootstrap_zadacha_pp_3_1_3.service.UserService;
+import ru.senya.rest_controllers_zadacha_pp_3_1_4.model.Role;
+import ru.senya.rest_controllers_zadacha_pp_3_1_4.model.User;
+import ru.senya.rest_controllers_zadacha_pp_3_1_4.service.RoleService;
+import ru.senya.rest_controllers_zadacha_pp_3_1_4.service.UserService;
 
 import jakarta.annotation.PostConstruct;
 import java.util.Set;

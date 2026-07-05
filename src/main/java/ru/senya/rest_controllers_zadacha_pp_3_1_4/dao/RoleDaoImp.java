@@ -1,8 +1,8 @@
-package ru.senya.bootstrap_zadacha_pp_3_1_3.dao;
+package ru.senya.rest_controllers_zadacha_pp_3_1_4.dao;
 
 import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Repository;
-import ru.senya.bootstrap_zadacha_pp_3_1_3.model.Role;
+import ru.senya.rest_controllers_zadacha_pp_3_1_4.model.Role;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
