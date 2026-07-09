@@ -73,12 +73,18 @@ public class UserServiceImp implements UserService, UserDetailsService {
     @Override
     public void updateUser(User user, List<Long> rolesId) {
         User existing = userDao.findUserByID(user.getId());
-        Set<Role> roles = new HashSet<>();
-        for (Long id : rolesId){
-            roles.add(roleService.findRoleById(id));
+        if (rolesId != null && !rolesId.isEmpty()) {
+            Set<Role> roles = new HashSet<>();
+            for (Long id : rolesId) {
+                roles.add(roleService.findRoleById(id));
+            }
+            user.setRoles(roles);
+        } else {
+            user.setRoles(existing.getRoles());
         }
-        user.setRoles(roles);
-        if (user.getPassword().isEmpty()
+
+        if (user.getPassword() == null
+                || user.getPassword().isEmpty()
                 || user.getPassword().equals(existing.getPassword())) {
             user.setPassword(existing.getPassword());
 

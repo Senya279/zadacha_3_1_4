@@ -17,40 +17,16 @@ import java.util.List;
 @RequestMapping("/admin")
 public class AdminController {
 
-    private final UserService userService;
     private final RoleService roleService;
 
-    public AdminController(UserService userService, RoleService roleService) {
+    public AdminController( RoleService roleService) {
         this.roleService = roleService;
-        this.userService = userService;
     }
 
     @GetMapping(value = "")
     public String listUserMetod(Model model) {
-        model.addAttribute("users", userService.listUsers());
         model.addAttribute("roles", roleService.getAllRoles());
-        model.addAttribute("newUser",new User());
         return "index";
-    }
-
-    @PostMapping(value = "/save")
-    public String saveUserPos(@ModelAttribute("user") User user,
-                              @RequestParam(value = "rolesId") List<Long> rolesId) {
-        userService.saveUser(user,rolesId);
-        return "redirect:/admin";
-    }
-
-    @PostMapping(value = "/update")
-    public String updateUserPos(@ModelAttribute("user") User user,
-                                @RequestParam(value = "rolesId") List<Long> rolesId) {
-        userService.updateUser(user,rolesId);
-        return "redirect:/admin";
-    }
-
-    @PostMapping(value = "/delete")
-    public String deleteUserPos(@RequestParam("id") Long id) {
-        userService.deleteUser(id);
-        return "redirect:/admin";
     }
 }
 
