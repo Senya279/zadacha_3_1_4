@@ -1,5 +1,7 @@
 package ru.senya.rest_controllers_zadacha_pp_3_1_4.controller;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,37 +32,39 @@ public class AdminRestController {
     }
 
     @GetMapping
-    public List<UserResponseDTO> getAllUsers() {
-        return userService.listUsers().stream().map(user -> userMapper.toResponseDTO(user)).toList();
+    public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
+        return ResponseEntity.ok(
+                userService.listUsers().stream().map(user -> userMapper.toResponseDTO(user)).toList());
     }
 
     @GetMapping("/{id}")
-    public UserResponseDTO getUserById(@PathVariable Long id) {
+    public ResponseEntity<UserResponseDTO> getUserById(@PathVariable Long id) {
         User user = userService.findUserByID(id);
-        return userMapper.toResponseDTO(user);
+        return ResponseEntity.ok(userMapper.toResponseDTO(user));
     }
 
     @PostMapping
-    public  UserResponseDTO createUser(@RequestBody UserRequestDTO requestDTO) {
+    public ResponseEntity <UserResponseDTO> createUser(@RequestBody UserRequestDTO requestDTO) {
         User user = userMapper.toEntity(requestDTO);
-        userService.saveUser(user,requestDTO.getRolesId());
-        return userMapper.toResponseDTO(user);
+        userService.saveUser(user, requestDTO.getRolesId());
+        return ResponseEntity.status(HttpStatus.CREATED).body(userMapper.toResponseDTO(user));
 
     }
 
     @PutMapping("/{id}")
-    public UserResponseDTO updateUser(@PathVariable Long id,
+    public ResponseEntity <UserResponseDTO> updateUser(@PathVariable Long id,
                                       @RequestBody UserRequestDTO requestDTO) {
         User user = userMapper.toEntity(requestDTO);
         user.setId(id);
-        userService.updateUser(user,requestDTO.getRolesId());
-        return userMapper.toResponseDTO(user);
+        userService.updateUser(user, requestDTO.getRolesId());
+        return ResponseEntity.ok(userMapper.toResponseDTO(user));
 
     }
 
     @DeleteMapping("/{id}")
-    public void deleteUser(@PathVariable Long id){
+    public ResponseEntity <Void> deleteUser(@PathVariable Long id) {
         userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
 
     }
 }
