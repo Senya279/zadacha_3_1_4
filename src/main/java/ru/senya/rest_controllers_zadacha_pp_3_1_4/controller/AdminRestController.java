@@ -12,9 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.dto.UserRequestDTO;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.dto.UserResponseDTO;
-import ru.senya.rest_controllers_zadacha_pp_3_1_4.mapper.UserMapper;
+import ru.senya.rest_controllers_zadacha_pp_3_1_4.service.UserDtoService;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.model.User;
-import ru.senya.rest_controllers_zadacha_pp_3_1_4.service.UserService;
 
 import java.util.List;
 
@@ -23,48 +22,37 @@ import java.util.List;
 
 public class AdminRestController {
 
-    private final UserService userService;
-    private final UserMapper userMapper;
+    private final UserDtoService userDtoService;
 
-    public AdminRestController(UserService userService, UserMapper userMapper) {
-        this.userService = userService;
-        this.userMapper = userMapper;
+    public AdminRestController(UserDtoService userDtoService) {
+        this.userDtoService = userDtoService;
     }
 
     @GetMapping
     public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
-        return ResponseEntity.ok(
-                userService.listUsers().stream().map(user -> userMapper.toResponseDTO(user)).toList());
+        return ResponseEntity.ok(userDtoService.getAllUsers());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<UserResponseDTO> getUserById(@PathVariable Long id) {
-        User user = userService.findUserByID(id);
-        return ResponseEntity.ok(userMapper.toResponseDTO(user));
+        return ResponseEntity.ok(userDtoService.getUserById(id));
     }
 
     @PostMapping
-    public ResponseEntity <UserResponseDTO> createUser(@RequestBody UserRequestDTO requestDTO) {
-        User user = userMapper.toEntity(requestDTO);
-        userService.saveUser(user, requestDTO.getRolesId());
-        return ResponseEntity.status(HttpStatus.CREATED).body(userMapper.toResponseDTO(user));
-
+    public ResponseEntity<UserResponseDTO> createUser(@RequestBody UserRequestDTO requestDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(userDtoService.createUser(requestDTO));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity <UserResponseDTO> updateUser(@PathVariable Long id,
-                                      @RequestBody UserRequestDTO requestDTO) {
-        User user = userMapper.toEntity(requestDTO);
-        user.setId(id);
-        userService.updateUser(user, requestDTO.getRolesId());
-        return ResponseEntity.ok(userMapper.toResponseDTO(user));
+    public ResponseEntity<UserResponseDTO> updateUser(@PathVariable Long id,
+                                                      @RequestBody UserRequestDTO requestDTO) {
 
+        return ResponseEntity.ok(userDtoService.updateUser(id, requestDTO));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity <Void> deleteUser(@PathVariable Long id) {
-        userService.deleteUser(id);
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+        userDtoService.deleteUser(id);
         return ResponseEntity.noContent().build();
-
     }
 }
