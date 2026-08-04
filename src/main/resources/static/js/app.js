@@ -1,7 +1,8 @@
 let usersData = [];
+const USERS_API_URL = "/api/admin/users";
 
 async function loadUsers() {
-    const response = await fetch("/api/admin/users")
+    const response = await fetch(USERS_API_URL)
     const users = await response.json()
     usersData = users;
     const tbody = document.getElementById("usersTableBody");
@@ -16,7 +17,7 @@ async function loadUsers() {
                 <td>${user.age}</td>
                 <td>${user.email}</td>
                 <td>${user.roles.join(" ")}</td>
-                <td><button class="btn btn-info"onclick="openEditModal(${user.id})"> Edit</button></td>
+                <td><button class="btn btn-info" onclick="openEditModal(${user.id})"> Edit</button></td>
                 <td><button class="btn btn-danger" onclick="openDeleteModal(${user.id})">Delete</button></td>
             </tr>
         `;
@@ -29,9 +30,8 @@ loadUsers();
 document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
     const id = document.getElementById("deleteUserId").value;
 
-    await fetch(`/api/admin/users/${id}`, {
+    await fetch(`${USERS_API_URL}/${id}`, {
         method: "DELETE",
-        credentials: "same-origin",
         headers: {
             "X-XSRF-TOKEN": getCsrfToken()
         }
@@ -70,12 +70,11 @@ document.getElementById("addUserBtn").addEventListener("click", async () => {
         age: document.getElementById("newUserAge").value,
         email: document.getElementById("newUserEmail").value,
         password: document.getElementById("newUserPassword").value,
-        rolesId: rolesId
+        rolesId
     };
 
-    await fetch(`/api/admin/users`, {
+    await fetch(USERS_API_URL, {
         method: "POST",
-        credentials: "same-origin",
         headers: {
             "Content-Type": "application/json",
             "X-XSRF-TOKEN": getCsrfToken()
@@ -93,18 +92,16 @@ document.getElementById("confirmEditBtn").addEventListener("click", async () => 
     const rolesId = Array.from(rolesSelect.selectedOptions).map(option => Number(option.value));
 
     const newUser = {
-        id: Number(id),
         name: document.getElementById("editUserName").value,
         surname: document.getElementById("editUserSurname").value,
         age: document.getElementById("editUserAge").value,
         email: document.getElementById("editUserEmail").value,
         password: document.getElementById("editUserPassword").value,
-        rolesId: rolesId
+        rolesId
     };
 
-    await fetch(`/api/admin/users/${id}`, {
+    await fetch(`${USERS_API_URL}/${id}`, {
         method: "PUT",
-        credentials: "same-origin",
         headers: {
             "Content-Type": "application/json",
             "X-XSRF-TOKEN": getCsrfToken()

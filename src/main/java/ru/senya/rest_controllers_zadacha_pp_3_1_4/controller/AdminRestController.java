@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RestController;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.dto.UserRequestDTO;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.dto.UserResponseDTO;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.service.UserDtoService;
-import ru.senya.rest_controllers_zadacha_pp_3_1_4.model.User;
 
 import java.util.List;
 

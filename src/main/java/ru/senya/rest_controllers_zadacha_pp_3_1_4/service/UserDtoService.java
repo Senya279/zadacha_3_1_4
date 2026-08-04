@@ -1,8 +1,6 @@
 package ru.senya.rest_controllers_zadacha_pp_3_1_4.service;
 
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.dto.UserRequestDTO;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.dto.UserResponseDTO;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.mapper.UserMapper;
