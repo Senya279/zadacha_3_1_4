@@ -73,7 +73,7 @@ document.getElementById("addUserBtn").addEventListener("click", async () => {
         rolesId: rolesId
     };
 
-    await fetch(`/api/admin/users/`, {
+    await fetch(`/api/admin/users`, {
         method: "POST",
         credentials: "same-origin",
         headers: {

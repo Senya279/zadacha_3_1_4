@@ -18,14 +18,12 @@ public class UserDaoImp implements UserDao {
 
     @Override
     public List<User> listUsers() {
-        TypedQuery<User> query = entityManager.createQuery("from User ", User.class);
-        return List.copyOf(query.getResultList());
+        return List.copyOf(entityManager.createQuery("from User ", User.class).getResultList());
     }
 
     @Override
     public User findUserByID(Long id) {
-        User user = entityManager.find(User.class, id);
-        return user;
+        return entityManager.find(User.class, id);
     }
 
     @Override
@@ -38,7 +36,7 @@ public class UserDaoImp implements UserDao {
                     .setParameter("email", email)
                     .getSingleResult();
         } catch (NoResultException e) {
-            return null; // обрабатываю исключение если не найден по логину юзер нужно добавить в сервисе так же обработку этого null!!
+            return null;
         }
     }
 

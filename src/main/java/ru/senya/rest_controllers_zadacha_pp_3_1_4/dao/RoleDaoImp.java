@@ -23,14 +23,12 @@ public class RoleDaoImp implements RoleDao {
 
     @Override
     public List <Role> getAllRoles() {
-        TypedQuery<Role> query = entityManager.createQuery("from Role ", Role.class);
-        return List.copyOf(query.getResultList());
+        return List.copyOf(entityManager.createQuery("from Role ", Role.class).getResultList());
     }
 
     @Override
     public Role findRoleById(Long id){
-        Role role = entityManager.find(Role.class,id);
-        return role;
+        return entityManager.find(Role.class,id);
     }
 
     @Override
