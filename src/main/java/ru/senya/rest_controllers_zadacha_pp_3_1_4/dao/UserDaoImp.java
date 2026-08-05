@@ -18,7 +18,8 @@ public class UserDaoImp implements UserDao {
 
     @Override
     public List<User> listUsers() {
-        return List.copyOf(entityManager.createQuery("from User ", User.class).getResultList());
+        return List.copyOf(entityManager.createQuery(
+                "select distinct u from User u left join fetch u.roles ", User.class).getResultList());
     }
 
     @Override

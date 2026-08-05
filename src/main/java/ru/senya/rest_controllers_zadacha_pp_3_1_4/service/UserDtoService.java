@@ -1,30 +1,58 @@
 package ru.senya.rest_controllers_zadacha_pp_3_1_4.service;
 
 import org.springframework.stereotype.Service;
+import ru.senya.rest_controllers_zadacha_pp_3_1_4.dao.UserDtoRepository;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.dto.UserRequestDTO;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.dto.UserResponseDTO;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.mapper.UserMapper;
 import ru.senya.rest_controllers_zadacha_pp_3_1_4.model.User;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class UserDtoService {
 
     private final UserService userService;
     private final UserMapper userMapper;
+    private final UserDtoRepository userDtoRepository;
 
-    public UserDtoService(UserMapper userMapper, UserService userService) {
-        this.userMapper = userMapper;
+    public UserDtoService(UserDtoRepository userDtoRepository, UserService userService, UserMapper userMapper) {
+        this.userDtoRepository = userDtoRepository;
         this.userService = userService;
+        this.userMapper = userMapper;
     }
 
     public List<UserResponseDTO> getAllUsers() {
-        return userService.listUsers().stream().map(user -> userMapper.toResponseDTO(user)).toList();
+        List<UserResponseDTO> users = userDtoRepository.getAllUsers();
+        List<Object[]> userRoles = userDtoRepository.getAllUserRoles();
+
+        Map<Long, List<String>> rolesByUserId = new HashMap<>();
+
+        for (Object[] row : userRoles) {
+            Long userId = (Long) row[0];
+            String roleName = (String) row[1];
+
+            rolesByUserId
+                    .computeIfAbsent(userId, key -> new ArrayList<>())
+                    .add(roleName);
+        }
+
+        for (UserResponseDTO user : users) {
+            user.setRoles(
+                    rolesByUserId.getOrDefault(user.getId(), List.of())
+            );
+        }
+        return users;
     }
 
     public UserResponseDTO getUserById(Long id) {
-        return userMapper.toResponseDTO(userService.findUserByID(id));
+        UserResponseDTO dto = userDtoRepository.getUserById(id);
+        List<String> roles = userDtoRepository.getRoleNamesByUserId(id);
+        dto.setRoles(roles);
+        return dto;
     }
 
     public UserResponseDTO createUser(UserRequestDTO requestDTO) {

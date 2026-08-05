@@ -24,6 +24,14 @@ public class UserResponseDTO {
         this.roles = roles;
     }
 
+    public UserResponseDTO(Long id, String name, String surname, int age, String email) {
+        this.id = id;
+        this.name = name;
+        this.surname = surname;
+        this.age = age;
+        this.email = email;
+    }
+
     public Long getId() {
         return id;
     }
